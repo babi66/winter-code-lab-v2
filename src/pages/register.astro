@@ -1,0 +1,148 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+<MainLayout title="Activate Your super-power">
+    
+  <div class="max-w-2xl mx-auto w-full px-6 space-y-12">
+    
+    <section class="text-center space-y-6 pt-10">
+      <div class="inline-block px-4 py-1 rounded-full bg-winter-primary/10 border border-winter-primary/30 text-winter-primary text-[10px] font-black uppercase tracking-[0.3em]">
+        System Status: Online // v2.0
+      </div>
+      
+      <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tighter">
+        Code the <span class="text-transparent bg-clip-text bg-gradient-to-r from-winter-primary to-winter-accent">Future.</span>
+      </h1>
+      
+      <p class="text-slate-400 text-lg max-w-lg mx-auto leading-relaxed">
+        "The best way to predict the future is to create it." 
+        <span class="block mt-2 text-winter-accent font-mono text-sm">// Initialize your Winter Code Lab session.</span>
+      </p>
+
+      <div class="glass p-5 rounded-2xl font-mono text-xs text-left text-slate-400 border-l-4 border-l-winter-primary max-w-md mx-auto shadow-2xl">
+        <p><span class="text-winter-accent">const</span> <span class="text-winter-primary">labAccess</span> = () => &#123;</p>
+        <p class="pl-4"><span class="text-winter-accent">if</span> (paid && registered) return <span class="text-yellow-200">'UNLOCKED'</span>;</p>
+        <p class="pl-4"><span class="text-winter-accent">else</span> return <span class="text-red-400">'PENDING'</span>;</p>
+        <p>&#125;</p>
+      </div>
+    </section>
+
+    <section class="glass p-8 md:p-12 rounded-[3rem] shadow-2xl border border-white/5 relative">
+      <div class="absolute -top-10 -left-10 w-40 h-40 bg-winter-primary/10 blur-[80px] -z-10"></div>
+      
+      <div class="mb-10 text-center">
+        <h2 class="text-3xl font-bold italic tracking-tighter">Activate Account</h2>
+        <div class="h-1 w-12 bg-winter-primary mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <form id="activationForm" class="space-y-6">
+        <div class="space-y-2">
+          <label class="text-[10px] uppercase font-black text-slate-500 tracking-[0.2em] ml-2">Student Identity</label>
+          <input type="text" id="fullName" required placeholder="Enter Full Name" 
+            class="w-full bg-winter-bg/60 border border-white/10 rounded-2xl px-6 py-5 focus:border-winter-primary focus:ring-4 focus:ring-winter-primary/10 transition-all outline-none text-lg" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="text-[10px] uppercase font-black text-slate-500 tracking-[0.2em] ml-2">Lab Entry Key</label>
+            <input type="text" id="entryNumber" required placeholder="WCL-XXXX" 
+              class="w-full bg-winter-bg/60 border border-white/10 rounded-2xl px-6 py-5 focus:border-winter-primary transition-all outline-none font-mono" />
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] uppercase font-black text-slate-500 tracking-[0.2em] ml-2">Developer Email</label>
+            <input type="email" id="email" required placeholder="your@email.com" 
+              class="w-full bg-winter-bg/60 border border-white/10 rounded-2xl px-6 py-5 focus:border-winter-primary transition-all outline-none" />
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" 
+            class="w-full bg-gradient-to-r from-winter-primary to-winter-accent text-winter-bg font-black py-6 rounded-2xl hover:brightness-110 active:scale-[0.98] transition-all shadow-2xl shadow-winter-primary/30 uppercase tracking-[0.1em] text-sm">
+            Initialize Digital Portal
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <p class="text-center text-slate-500 text-sm pb-10">
+      Already activated? <a href="/login" class="text-winter-primary font-bold hover:underline">Sign In</a>
+    </p>
+  </div>
+
+  <div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden p-4">
+    <div class="absolute inset-0 bg-winter-bg/90 backdrop-blur-xl"></div>
+    
+    <div class="glass max-w-sm w-full p-10 rounded-[3rem] text-center relative border-winter-primary/20 shadow-[0_0_50px_-12px_rgba(56,189,248,0.3)] animate-in fade-in zoom-in duration-300">
+      
+      <div class="w-24 h-24 bg-winter-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 relative">
+        <div class="absolute inset-0 rounded-full bg-winter-primary/20 animate-ping"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-winter-primary relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <h3 class="text-3xl font-black mb-4 tracking-tighter uppercase italic">Signal Received!</h3>
+      
+      <div class="space-y-4 mb-10">
+        <p class="text-slate-300 font-medium leading-relaxed">
+          Your data is successfully in the queue! We're currently syncing your lab credentials with our digital ecosystem.
+        </p>
+        <p class="text-winter-accent font-bold text-sm tracking-[0.1em] uppercase animate-pulse">
+          Status: Verification in Progress...
+        </p>
+        <p class="text-slate-500 text-xs">
+          Keep your eyes on your inbox. Once the lab approves your seat, your magic access link will be transmitted instantly!
+        </p>
+      </div>
+
+      <button onclick="window.location.href='/login'" 
+        class="w-full py-5 bg-gradient-to-r from-winter-primary to-winter-accent text-winter-bg font-black rounded-2xl hover:scale-[1.03] transition-all shadow-xl shadow-winter-primary/20 uppercase tracking-widest text-xs">
+        Understood. Let's Go!
+      </button>
+    </div>
+  </div>
+<footer class="text-center pb-8 opacity-20 hover:opacity-100 transition-opacity">
+  <a href="/staff" class="text-[9px] font-mono uppercase tracking-[0.5em] text-slate-600 hover:text-winter-primary">
+    // Staff Terminal Access
+  </a>
+</footer>
+  <script>
+    import { db } from '../lib/firebase';
+    import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
+    const form = document.getElementById('activationForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); 
+      
+      const btn = e.target.querySelector('button');
+      const originalText = btn.innerText;
+      btn.innerText = "INITIALIZING...";
+      btn.disabled = true;
+
+      const fullName = (document.getElementById('fullName') as HTMLInputElement).value;
+      const entryNumber = (document.getElementById('entryNumber') as HTMLInputElement).value;
+      const email = (document.getElementById('email') as HTMLInputElement).value;
+
+      try {
+        await addDoc(collection(db, "registrationRequests"), {
+          fullName,
+          entryNumber,
+          email,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById('successModal').classList.remove('hidden');
+        form.reset(); 
+        
+      } catch (error) {
+        console.error("Firebase Error:", error);
+        alert("CONNECTION ERROR: " + error.message);
+      } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Layout>

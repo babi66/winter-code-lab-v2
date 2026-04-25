@@ -1,0 +1,82 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Module 01 // Python Logic">
+  <div class="max-w-5xl mx-auto w-full px-6 py-10 space-y-10">
+    
+    <nav class="flex items-center justify-between border-b border-white/5 pb-6">
+      <div class="flex items-center gap-4">
+        <a href="/dashboard/workbook" class="text-slate-500 hover:text-winter-primary transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </a>
+        <div>
+          <p class="text-[10px] font-black text-winter-primary uppercase tracking-[0.3em]">Module 01</p>
+          <h2 class="text-xl font-black text-white italic tracking-tighter">Python Neural Logic</h2>
+        </div>
+      </div>
+      <div class="px-4 py-2 bg-white/5 rounded-xl border border-white/10">
+        <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Est. Time: <span class="text-white">15 MIN</span></p>
+      </div>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <div class="lg:col-span-7 space-y-8">
+        <section class="space-y-4">
+          <h3 class="text-2xl font-black text-white italic tracking-tighter underline underline-offset-8 decoration-winter-primary/30">01. The Algorithmic Mind</h3>
+          <p class="text-slate-400 leading-relaxed">
+            In the Winter Code Lab, we don't just write code; we build logic flows. Computers think in <span class="text-winter-accent">Binary Certainty</span>. To control an AI, you must first understand how to structure decisions using Python.
+          </p>
+        </section>
+
+        <section class="glass p-8 rounded-[2rem] border border-white/5 space-y-6">
+          <h4 class="text-sm font-black text-white uppercase tracking-widest flex items-center gap-2">
+            <span class="w-2 h-2 bg-winter-primary rounded-full"></span> Core Concept: Variables
+          </h4>
+          <p class="text-slate-400 text-sm">
+            Think of a variable as a labeled storage pod in the mainframe. 
+          </p>
+          <div class="bg-black/40 rounded-xl p-6 font-mono text-sm border border-white/5">
+            <p><span class="text-winter-accent">student_name</span> = <span class="text-yellow-200">"Babi"</span></p>
+            <p><span class="text-winter-accent">access_level</span> = <span class="text-winter-primary">99</span></p>
+            <p><span class="text-winter-accent">is_authorized</span> = <span class="text-winter-primary">True</span></p>
+          </div>
+        </section>
+
+        <div class="pt-6">
+          <button class="px-10 py-5 bg-white text-winter-bg font-black rounded-2xl hover:bg-winter-primary transition-all uppercase tracking-widest text-[11px] shadow-xl shadow-winter-primary/10">
+            Next Objective: Conditions →
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="glass rounded-[3rem] aspect-square border border-white/5 overflow-hidden relative group">
+           <div class="absolute inset-0 bg-gradient-to-br from-winter-primary/10 to-transparent"></div>
+           <div class="absolute inset-0 flex flex-col items-center justify-center p-10 text-center space-y-4">
+              <div class="w-full h-1 bg-white/10 rounded-full relative">
+                 <div class="absolute -top-1 left-1/4 w-3 h-3 bg-winter-primary rounded-full shadow-[0_0_15px_#38bdf8]"></div>
+              </div>
+              <p class="text-[10px] font-mono text-slate-500 uppercase tracking-[0.3em]">Logic Flow Visualization</p>
+              <div class="w-32 h-32 border border-white/10 rounded-full flex items-center justify-center animate-pulse">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-winter-primary opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                 </svg>
+              </div>
+           </div>
+        </div>
+
+        <div class="p-6 bg-winter-accent/5 rounded-[2rem] border border-winter-accent/20">
+           <p class="text-[10px] font-black text-winter-accent uppercase tracking-widest mb-2">Pro Tip</p>
+           <p class="text-xs text-slate-400 italic leading-relaxed">
+             "Python is readable by design. If your code looks like a poem, you're doing it right."
+           </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</MainLayout>

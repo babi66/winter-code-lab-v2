@@ -1,0 +1,121 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Student Terminal">
+  <div class="max-w-4xl mx-auto w-full px-6 py-10 min-h-[80vh] flex flex-col justify-center">
+    
+    <div id="loadingState" class="text-center space-y-4">
+      <div class="w-12 h-12 border-2 border-winter-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <p class="text-slate-500 font-mono text-[10px] uppercase tracking-[0.4em]">Establishing Secure Link...</p>
+    </div>
+
+    <div id="pendingState" class="hidden text-center space-y-8 animate-in fade-in zoom-in duration-700">
+      <div class="space-y-4">
+        <h2 class="text-winter-accent font-mono text-[10px] tracking-[0.5em] uppercase">Status: Awaiting Verification</h2>
+        <h1 class="text-5xl md:text-6xl font-black italic text-white tracking-tighter">
+          HOLD TIGHT, <span id="studentName" class="text-winter-accent italic">DEVELOPER</span>
+        </h1>
+        <p class="text-slate-500 max-w-md mx-auto leading-relaxed">
+          Your signal has been sent to <span class="text-white border-b border-white/20">Ms. Elsabet</span>. Once she verifies your registration, this terminal will unlock.
+        </p>
+      </div>
+      
+      <div class="glass p-8 rounded-[2rem] border border-white/5 inline-block">
+        <div class="flex items-center gap-4 text-left">
+          <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+          <div>
+            <p class="text-white text-xs font-bold uppercase tracking-widest">Signal Pending</p>
+            <p class="text-[10px] text-slate-500 font-mono mt-1 italic">Do not close this window.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="approvedState" class="hidden space-y-10 animate-in slide-in-from-bottom-10 duration-1000">
+      <header class="border-b border-white/5 pb-8 flex justify-between items-end">
+        <div>
+          <p class="text-winter-primary font-mono text-[10px] tracking-[0.5em] uppercase mb-2">Access Granted // Welcome</p>
+          <h1 class="text-5xl font-black italic text-white tracking-tighter">DEV_PORTAL</h1>
+        </div>
+        <div class="text-right hidden md:block">
+           <p class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Lab Station</p>
+           <p class="text-winter-primary font-bold italic tracking-tighter">AUTHORIZED</p>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass p-8 rounded-[2.5rem] border border-white/5 hover:border-winter-primary/40 transition-all group cursor-pointer">
+          <div class="w-12 h-12 bg-winter-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-winter-primary group-hover:text-winter-bg transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black text-white italic tracking-tighter mb-2 group-hover:text-winter-primary transition-colors">AI Workbook</h3>
+          <p class="text-xs text-slate-500 leading-relaxed uppercase tracking-widest font-bold">Python Logic & Prompt Engineering</p>
+        </div>
+
+        <div class="glass p-8 rounded-[2.5rem] border border-white/5 hover:border-winter-accent/40 transition-all group cursor-pointer">
+          <div class="w-12 h-12 bg-winter-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-winter-accent group-hover:text-winter-bg transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black text-white italic tracking-tighter mb-2 group-hover:text-winter-accent transition-colors">Developer Profile</h3>
+          <p class="text-xs text-slate-500 leading-relaxed uppercase tracking-widest font-bold">Showcase your projects to the world</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <a href="/dashboard/workbook" class="group glass p-8 rounded-[2.5rem] border border-white/5 hover:border-winter-primary/40 transition-all block cursor-pointer">
+  </a>
+</Layout>
+
+<script>
+  import { auth, db } from '../../lib/firebase';
+  import { isSignInWithEmailLink, signInWithEmailLink } from 'firebase/auth';
+  import { doc, getDoc } from 'firebase/firestore';
+
+  async function handleEntry() {
+    const studentNameDisplay = document.getElementById('studentName');
+    const approvedUI = document.getElementById('approvedState');
+    const loadingUI = document.getElementById('loadingState');
+
+    // 1. Is the student coming from a Magic Link?
+    if (isSignInWithEmailLink(auth, window.location.href)) {
+      let email = window.localStorage.getItem('emailForSignIn');
+      
+      // If they opened the link on a different device, ask for email
+      if (!email) {
+        email = window.prompt('Please confirm your email for security:');
+      }
+
+      try {
+        const result = await signInWithEmailLink(auth, email, window.location.href);
+        window.localStorage.removeItem('emailForSignIn'); // Clean up
+        
+        // 2. Get their name from Firestore using their UID
+        const docRef = doc(db, "registrationRequests", result.user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          const name = docSnap.data().fullName;
+          studentNameDisplay.innerText = name.split(' ')[0].toUpperCase();
+          
+          // Reveal the Dashboard
+          loadingUI.classList.add('hidden');
+          approvedUI.classList.remove('hidden');
+        }
+      } catch (error) {
+        alert("Link expired or invalid.");
+        window.location.href = "/login";
+      }
+    } else {
+      // If they just typed /dashboard without a link, send them back
+      window.location.href = "/login";
+    }
+  }
+
+  handleEntry();
+</script>

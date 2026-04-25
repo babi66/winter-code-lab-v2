@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-winter-bg: #020617;
+  --color-winter-card: #1e293b;
+  --color-winter-primary: #38bdf8;
+  --color-winter-accent: #818cf8;
+}
+
+body {
+  background-color: var(--color-winter-bg);
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+}
+
+/* A fancy glass effect for cards */
+.glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

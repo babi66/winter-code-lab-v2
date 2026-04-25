@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Winter Code</title>
+  </head>
+  <body class="bg-winter-bg text-slate-100 font-['Plus_Jakarta_Sans'] antialiased">
+    
+    <nav class="fixed top-4 z-50 w-[95%] max-w-7xl left-1/2 -translate-x-1/2 glass px-6 py-4 rounded-2xl flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-gradient-to-br from-winter-primary to-winter-accent rounded-lg"></div>
+        <span class="font-black tracking-tighter text-xl">WINTER <span class="text-winter-primary">CODE</span></span>
+      </div>
+      <div class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-slate-400">
+        <a href="#" class="hover:text-winter-primary transition-colors">Home</a>
+        <a href="/register" class="text-winter-primary">Activate</a>
+        <a href="/login" class="hover:text-winter-primary transition-colors">Login</a>
+      </div>
+      <a href="https://winter-code-lab.vercel.app/" class="bg-winter-primary/10 text-winter-primary px-4 py-2 rounded-xl text-xs font-bold border border-winter-primary/20 hover:bg-winter-primary hover:text-winter-bg transition-all">
+        PORTAL
+      </a>
+    </nav>
+
+    <main class="pt-24 pb-12">
+      <slot />
+    </main>
+  </body>
+</html>
